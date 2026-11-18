@@ -3,11 +3,11 @@ from fastapi import APIRouter
 
 router_get_users = APIRouter()
 
-@router_get_users.post("/users")
+@router_get_users.get("/users")
 async def get_users():
-    return {
+    return [
         {"id": 1, "name": "Bartek"},
         {"id": 2, "name": "Mikołaj"},
         {"id": 3, "name": "Natalia"},
         {"id": 4, "name": "Emil"}
-    }
+    ]
