@@ -1,29 +1,40 @@
 from fastapi import APIRouter
 from sqlalchemy import create_engine, text
+from pydantic import BaseModel
 
 from app.routes.config import db_connection
-# db_name = os.getenv("POSTGRES_DB")
-# db_user = os.getenv("POSTGRES_USER")
-# db_password = os.getenv("POSTGRES_PASSWORD")
-#
-# db_connection = create_engine(f"postgresql://{db_user}:{db_password}@postgis:5432/{db_name}")
 
 router_insert = APIRouter()
 
+class UserData(BaseModel):
+    name: str
+    posts: int
+    location: str
+
+
 @router_insert.post('/insert_user')
-async def insert_user():
+async def insert_user(user:UserData):
     try:
+
+
+        params = {
+            'name': user.name,
+            'posts': user.posts,
+            'location': user.location,
+        }
 
         sql_query = text('''
         INSERT INTO users(name, posts, location )
-        VALUES ('John Doe', 12, 'Warszawa');
+        VALUES (:name, :posts, :location);
         ''')
 
         with db_connection.connect() as connection:
-            result = connection.execute(sql_query)
+            result = connection.execute(sql_query, params)
             connection.commit()
             print(result)
 
 
     except Exception as e:
         return {'error: str(e)'}
+
+    return {'message':'To jest OK'}
