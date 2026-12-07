@@ -1,8 +1,9 @@
 import React from 'react';
+import MapComponent
 
 function Map(props) {
     return (
-        <div></div>
+        <MapComponent/>
     );
 }
 
