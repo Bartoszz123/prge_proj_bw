@@ -66,6 +66,7 @@ services:
     volumes:
       - ../config/node/frontend/src:/app/src
       - ../config/node//frontend/package-lock.json:/app/package-lock.json
+      - ../config/node//frontend/package.json:/app/package.json
     ports:
       - 3000:3000
     environment:
