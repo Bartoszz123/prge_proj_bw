@@ -1,5 +1,5 @@
 import {createBrowserRouter, createHashRouter} from 'react-router-dom'
-// import {Home, About, ListOfItems, Map, NewUser, Services} - lazy import
+import {Home, About, ListOfItems, Map, NewUser, Services} from './LazyImports';
 
 import ListOfItems from "../pages/ListOfItems";
 import NewUser from "../pages/NewUser";
@@ -36,7 +36,7 @@ const routes = createBrowserRouter( [
     },
     {
         path: '*',
-        element: <div> 404 - nie istnieje </div>
+        element: <div> 404 - strona nie istnieje </div>
     }
 ])
 export default routes;
